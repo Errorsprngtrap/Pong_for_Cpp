@@ -112,7 +112,7 @@ int main() {
         BeginDrawing();
         ClearBackground(BLUE);
 
-        //Draw the score
+        //Draw the scores
         DrawText(TextFormat("Player Score: %d", scorePlr),0,0,30,RED);
         DrawText(TextFormat("AI Score: %d", scoreAI),GetScreenWidth()/1.21,0,30,RED);
 
