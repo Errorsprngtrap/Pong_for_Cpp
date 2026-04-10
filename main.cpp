@@ -11,8 +11,6 @@ int main() {
     Sound bounceSound = LoadSound("assets/sounds/bounce.wav");
     Sound scorePoint = LoadSound("assets/sounds/Point.wav");
 
-    //test qui plante
-    Ball::drawBall();
     //score thing
     int scorePlr = 0;
     int scoreAI = 0;
@@ -33,13 +31,8 @@ int main() {
     float BallXSpeed = 300.0;
     float BallYSpeed = 300.0;
 
-    if (GetRandomValue(0, 1) == 0) {
-        BallXSpeed *= -1;
-    }
-
-    if (GetRandomValue(0, 1) == 0) {
-        BallYSpeed *= -1;
-    }
+    Ball ball = {BallXSpeed,BallYSpeed,RadiusBall,circlePos,circlePos};
+    ball.resetBallPosition();
 
     float timerwait = .0;
     bool Won = false;
@@ -69,58 +62,40 @@ int main() {
                 PaddleAIrec.y += 205 * deltaTime;
             }
 
-            //ball movement
-            circlePos.x += BallXSpeed * deltaTime;
-            circlePos.y += BallYSpeed * deltaTime;
-
             //ball collision
-            if ((CheckCollisionCircleRec(circlePos,RadiusBall,PaddlePlayerrec) && BallXSpeed < 0) or (CheckCollisionCircleRec(circlePos,RadiusBall,PaddleAIrec) && BallXSpeed > 0)) {
-                BallXSpeed *= -1.05;
+            if ((CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),PaddlePlayerrec) && ball.getBallSpeedX() < 0) or (CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),PaddleAIrec) && ball.getBallSpeedX() > 0)) {
+                ball.BounceOf('X');
                 PlaySound(bounceSound);
             }
 
-            if ( (circlePos.y <= 0 && BallYSpeed < 0) or (circlePos.y >= GetScreenHeight() && BallYSpeed > 0) ) {
-                BallYSpeed *= -1.05;
+            if ( (ball.getBallPosition().y <= 0 && ball.getBallSpeedY() < 0) or (ball.getBallPosition().y >= GetScreenHeight() && ball.getBallSpeedY() > 0) ) {
+                ball.BounceOf('Y');
                 PlaySound(bounceSound);
             }
+
+            ball.update(deltaTime);
 
             //ball Respawn
             //if it goes in player side
-            if (circlePos.x <= 1) {
-                circlePos.x = BallX;
-                circlePos.y = BallY;
-                if (GetRandomValue(0, 1) == 0) {
-                    BallXSpeed *= -1;
-                }
-
-                if (GetRandomValue(0, 1) == 0) {
-                    BallYSpeed *= -1;
-                }
-                scoreAI++;
+            if (ball.getBallPosition().x <= 1) {
+               ball.resetBallPosition();
+               scoreAI++;
                 PlaySound(scorePoint);
             }
 
             //if it goes in second player side
-            if (circlePos.x >= GetScreenWidth()) {
-                circlePos.x = BallX;
-                circlePos.y = BallY;
-                if (GetRandomValue(0, 1) == 0) {
-                    BallXSpeed *= -1;
-                }
-
-                if (GetRandomValue(0, 1) == 0) {
-                    BallYSpeed *= -1;
-                }
-                scorePlr++;
-                PlaySound(scorePoint);
-            }
+           if (ball.getBallPosition().x >= GetScreenWidth()) {
+               ball.resetBallPosition();
+               scorePlr++;
+               PlaySound(scorePoint);
+           }
 
 
         }else {
             timerwait += GetFrameTime();
             if  (timerwait >= 3) {
                 CloseWindow();
-            }
+           }
         }
 
         //rendering goes hard
@@ -139,7 +114,7 @@ int main() {
         DrawRectangle(PaddleAIrec.x,PaddleAIrec.y,PaddleAIrec.width,PaddleAIrec.height,WHITE);
 
         //DrawingTheBall
-        DrawCircle(circlePos.x,circlePos.y,RadiusBall,WHITE);
+        ball.drawBall();
 
         //Winning
         if (scoreAI >= 2) {
