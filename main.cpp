@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include "Ball.h"
 
 int main() {
     //create window
