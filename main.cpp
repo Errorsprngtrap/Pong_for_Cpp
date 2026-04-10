@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "Ball.h"
 
+//testing cpp class ball
 int main() {
     //create window
     InitWindow(1280, 720, "Pong");
