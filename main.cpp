@@ -4,6 +4,12 @@ int main() {
     //create window
     InitWindow(1280, 720, "Pong");
 
+    //start audio input
+    InitAudioDevice();
+    Sound bounceSound = LoadSound("assets/sounds/bounce.wav");
+    Sound scorePoint = LoadSound("assets/sounds/Point.wav");
+
+
     //score thing
     int scorePlr = 0;
     int scoreAI = 0;
@@ -36,6 +42,8 @@ int main() {
     bool Won = false;
 
     while (!WindowShouldClose()) {
+
+
         //logic goes here
         const float deltaTime = GetFrameTime();
 
@@ -65,10 +73,12 @@ int main() {
             //ball collision
             if ((CheckCollisionCircleRec(circlePos,RadiusBall,PaddlePlayerrec) && BallXSpeed < 0) or (CheckCollisionCircleRec(circlePos,RadiusBall,PaddleAIrec) && BallXSpeed > 0)) {
                 BallXSpeed *= -1.05;
+                PlaySound(bounceSound);
             }
 
             if ( (circlePos.y <= 0 && BallYSpeed < 0) or (circlePos.y >= GetScreenHeight() && BallYSpeed > 0) ) {
                 BallYSpeed *= -1.05;
+                PlaySound(bounceSound);
             }
 
             //ball Respawn
@@ -84,6 +94,7 @@ int main() {
                     BallYSpeed *= -1;
                 }
                 scoreAI++;
+                PlaySound(scorePoint);
             }
 
             //if it goes in second player side
@@ -98,6 +109,7 @@ int main() {
                     BallYSpeed *= -1;
                 }
                 scorePlr++;
+                PlaySound(scorePoint);
             }
 
 
