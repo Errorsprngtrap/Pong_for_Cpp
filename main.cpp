@@ -11,7 +11,8 @@ int main() {
     Sound bounceSound = LoadSound("assets/sounds/bounce.wav");
     Sound scorePoint = LoadSound("assets/sounds/Point.wav");
 
-
+    //test qui plante
+    Ball::drawBall();
     //score thing
     int scorePlr = 0;
     int scoreAI = 0;
