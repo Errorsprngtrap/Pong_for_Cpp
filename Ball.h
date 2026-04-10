@@ -7,6 +7,7 @@
 
 
 #include "raylib.h"
+#include <utility>
 
 class Ball {
 public:
@@ -25,6 +26,7 @@ private:
     float speedX;
     float speedY;
     float ballRadius;
+    std::pair<float,float> ballBaseSpeed;
 };
 
 

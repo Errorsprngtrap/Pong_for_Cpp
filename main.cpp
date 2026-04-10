@@ -25,21 +25,15 @@ int main() {
     //ball info
     const float BallX = GetScreenWidth()/2;
     const float BallY = GetScreenHeight()/2;
-    float RadiusBall = 10;
     Vector2 circlePos = {BallX,BallY};
 
-    float BallXSpeed = 300.0;
-    float BallYSpeed = 300.0;
-
-    Ball ball = {BallXSpeed,BallYSpeed,RadiusBall,circlePos,circlePos};
+    Ball ball = {300.0,300.0,10,circlePos,circlePos};
     ball.resetBallPosition();
 
     float timerwait = .0;
     bool Won = false;
 
     while (!WindowShouldClose()) {
-
-
         //logic goes here
         const float deltaTime = GetFrameTime();
 
