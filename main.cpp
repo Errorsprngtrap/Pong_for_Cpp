@@ -2,7 +2,7 @@
 #include "Ball.h"
 #include "Paddle.h"
 
-//testing cpp class ball
+//Finished Version of the game
 int main() {
     //create window
     InitWindow(1280, 720, "Pong");
