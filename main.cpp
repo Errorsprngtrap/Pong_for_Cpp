@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "Ball.h"
+#include "Paddle.h"
 
 //testing cpp class ball
 int main() {
@@ -17,7 +18,7 @@ int main() {
 
     //paddle info
     float paddleYPlr = GetScreenHeight()/2;
-    Rectangle PaddlePlayerrec = {100,paddleYPlr,25,200};
+    Paddle playerPaddle = {{100,paddleYPlr,25,200},205,RED};
 
     float paddleYAI = GetScreenHeight()/2;
     Rectangle PaddleAIrec = {1160,paddleYAI,25,200};
@@ -39,12 +40,12 @@ int main() {
 
         //movement player
         if (Won == false) {
-            if (IsKeyDown(KEY_UP) && PaddlePlayerrec.y >= 0 ) {
-                PaddlePlayerrec.y -= 205 * deltaTime;
+            if (IsKeyDown(KEY_UP) && playerPaddle.getRectangle().y >= 0 ) {
+                playerPaddle.updateRectangle(deltaTime,'-');
             }
 
-            if (IsKeyDown(KEY_DOWN) && PaddlePlayerrec.y + PaddlePlayerrec.height <= GetScreenHeight() ) {
-                PaddlePlayerrec.y += 205 * deltaTime;
+            if (IsKeyDown(KEY_DOWN) && playerPaddle.getRectangle().y + playerPaddle.getRectangle().height <= GetScreenHeight() ) {
+                playerPaddle.updateRectangle(deltaTime,'+');
             }
 
             //movement player 2
@@ -57,7 +58,7 @@ int main() {
             }
 
             //ball collision
-            if ((CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),PaddlePlayerrec) && ball.getBallSpeedX() < 0) or (CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),PaddleAIrec) && ball.getBallSpeedX() > 0)) {
+            if ((CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),playerPaddle.getRectangle()) && ball.getBallSpeedX() < 0) or (CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),PaddleAIrec) && ball.getBallSpeedX() > 0)) {
                 ball.BounceOf('X');
                 PlaySound(bounceSound);
             }
@@ -104,7 +105,7 @@ int main() {
         DrawLine(GetScreenWidth()/2,0,GetScreenWidth()/2,GetScreenHeight(),WHITE);
 
         //Draw the 2 paddles
-        DrawRectangle(PaddlePlayerrec.x,PaddlePlayerrec.y,PaddlePlayerrec.width,PaddlePlayerrec.height,WHITE);
+        playerPaddle.drawRectangle();
         DrawRectangle(PaddleAIrec.x,PaddleAIrec.y,PaddleAIrec.width,PaddleAIrec.height,WHITE);
 
         //DrawingTheBall

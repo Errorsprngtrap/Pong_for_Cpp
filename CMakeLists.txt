@@ -8,6 +8,8 @@ set(RAYLIB_DIR "J:/C++Game/raylib-5.5_win64_mingw-w64/raylib-5.5_win64_mingw-w64
 add_executable(Pong_for_C__ main.cpp
         Ball.cpp
         Ball.h
+        Paddle.cpp
+        Paddle.h
 )
 
 target_include_directories(Pong_for_C__ PRIVATE ${RAYLIB_DIR}/include)
