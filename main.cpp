@@ -21,7 +21,7 @@ int main() {
     Paddle playerPaddle = {{100,paddleYPlr,25,200},205,RED};
 
     float paddleYAI = GetScreenHeight()/2;
-    Rectangle PaddleAIrec = {1160,paddleYAI,25,200};
+    Paddle aiPaddle = {{1160,paddleYAI,25,200},205,YELLOW};
 
     //ball info
     const float BallX = GetScreenWidth()/2;
@@ -49,16 +49,16 @@ int main() {
             }
 
             //movement player 2
-            if (IsKeyDown(KEY_W) && PaddleAIrec.y >= 0) {
-                PaddleAIrec.y -= 205 * deltaTime;
+            if (IsKeyDown(KEY_W) && aiPaddle.getRectangle().y >= 0) {
+                aiPaddle.updateRectangle(deltaTime,'-');
             }
 
-            if (IsKeyDown(KEY_S) && PaddleAIrec.y + PaddleAIrec.height <= GetScreenHeight() ) {
-                PaddleAIrec.y += 205 * deltaTime;
+            if (IsKeyDown(KEY_S) && aiPaddle.getRectangle().y + aiPaddle.getRectangle().height <= GetScreenHeight() ) {
+                aiPaddle.updateRectangle(deltaTime,'+');
             }
 
             //ball collision
-            if ((CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),playerPaddle.getRectangle()) && ball.getBallSpeedX() < 0) or (CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),PaddleAIrec) && ball.getBallSpeedX() > 0)) {
+            if ((CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),playerPaddle.getRectangle()) && ball.getBallSpeedX() < 0) or (CheckCollisionCircleRec(ball.getBallPosition(),ball.getBallRadius(),aiPaddle.getRectangle()) && ball.getBallSpeedX() > 0)) {
                 ball.BounceOf('X');
                 PlaySound(bounceSound);
             }
@@ -106,7 +106,7 @@ int main() {
 
         //Draw the 2 paddles
         playerPaddle.drawRectangle();
-        DrawRectangle(PaddleAIrec.x,PaddleAIrec.y,PaddleAIrec.width,PaddleAIrec.height,WHITE);
+        aiPaddle.drawRectangle();
 
         //DrawingTheBall
         ball.drawBall();
